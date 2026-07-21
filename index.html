@@ -1,0 +1,1623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#eef3f9;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    padding:20px;
+}
+
+.container{
+    width:100%;
+    max-width:900px;
+    background:#fff;
+    border-radius:12px;
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+    overflow:hidden;
+}
+
+header{
+    background:#0d6efd;
+    color:#fff;
+    padding:20px;
+}
+
+header h1{
+    text-align:center;
+    margin-bottom:15px;
+    font-size:30px;
+}
+
+.info{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.info div{
+    background:rgba(255,255,255,.15);
+    padding:10px 15px;
+    border-radius:6px;
+    font-weight:bold;
+}
+
+.progress{
+    width:100%;
+    height:10px;
+    background:#ddd;
+}
+
+#progressBar{
+    width:0%;
+    height:100%;
+    background:#28a745;
+    transition:.4s;
+}
+
+.quiz-box{
+    padding:35px;
+}
+
+#questionNumber{
+    color:#0d6efd;
+    margin-bottom:15px;
+}
+
+#question{
+    font-size:24px;
+    margin-bottom:30px;
+    line-height:1.5;
+}
+
+.option{
+    display:flex;
+    align-items:center;
+    margin-bottom:18px;
+    border:2px solid #ddd;
+    border-radius:8px;
+    padding:15px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.option:hover{
+    background:#f2f8ff;
+    border-color:#0d6efd;
+}
+
+.option input{
+    margin-right:15px;
+    transform:scale(1.3);
+    cursor:pointer;
+}
+
+.option span{
+    font-size:18px;
+}
+
+.buttons{
+    display:flex;
+    justify-content:space-between;
+    margin-top:35px;
+}
+
+button{
+    background:#0d6efd;
+    color:#fff;
+    border:none;
+    padding:14px 35px;
+    font-size:18px;
+    border-radius:8px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    background:#084db5;
+}
+
+button:disabled{
+    background:#999;
+    cursor:not-allowed;
+}
+
+.result{
+    display:none;
+    max-width:700px;
+    margin:auto;
+    background:#fff;
+    padding:40px;
+    border-radius:12px;
+    box-shadow:0 10px 30px rgba(0,0,0,.2);
+}
+
+.result h1{
+    text-align:center;
+    color:#28a745;
+    margin-bottom:30px;
+}
+
+.result table{
+    width:100%;
+    border-collapse:collapse;
+    margin-bottom:30px;
+}
+
+.result table td{
+    border:1px solid #ddd;
+    padding:15px;
+    font-size:20px;
+}
+
+.result table tr:nth-child(even){
+    background:#f5f5f5;
+}
+
+.result button{
+    width:100%;
+    padding:15px;
+    font-size:20px;
+}
+
+.correct{
+    border:2px solid #28a745 !important;
+    background:#d4edda !important;
+}
+
+.wrong{
+    border:2px solid #dc3545 !important;
+    background:#f8d7da !important;
+}
+
+#timer{
+    color:#ffe600;
+    font-size:20px;
+    font-weight:bold;
+}
+
+@media(max-width:768px){
+
+header h1{
+    font-size:24px;
+}
+
+.info{
+    flex-direction:column;
+}
+
+.quiz-box{
+    padding:20px;
+}
+
+#question{
+    font-size:20px;
+}
+
+.option span{
+    font-size:16px;
+}
+
+.buttons{
+    flex-direction:column;
+    gap:15px;
+}
+
+button{
+    width:100%;
+}
+
+.result{
+    padding:20px;
+}
+
+.result table td{
+    font-size:16px;
+}
+
+}
+
+    </style>
+    <!-- <link rel="stylesheet" href="style.css"> -->
+</head>
+<body>
+
+<div class="container">
+
+<header>
+
+<h1>NUTECH ENTRY TEST 2026</h1>
+
+<div class="info">
+
+<div>Total Questions: <span id="totalQuestion">100</span></div>
+
+<div>Marks: 100</div>
+
+<div>Time Left: <span id="timer">03:00:00</span></div>
+
+</div>
+
+</header>
+
+<div class="progress">
+<div id="progressBar"></div>
+</div>
+
+<div class="quiz-box">
+
+<h2 id="questionNumber">
+Question 1 of 100
+</h2>
+
+<h3 id="question">
+Loading...
+</h3>
+
+<div id="options">
+
+<label class="option">
+<input type="radio" name="answer">
+<span id="op1"></span>
+</label>
+
+<label class="option">
+<input type="radio" name="answer">
+<span id="op2"></span>
+</label>
+
+<label class="option">
+<input type="radio" name="answer">
+<span id="op3"></span>
+</label>
+
+<label class="option">
+<input type="radio" name="answer">
+<span id="op4"></span>
+</label>
+
+</div>
+
+<div class="buttons">
+
+<button id="prevBtn">Previous</button>
+
+<button id="nextBtn">Next</button>
+
+</div>
+
+</div>
+
+</div>
+
+<div id="result" class="result">
+
+<h1>Result</h1>
+
+<table>
+
+<tr>
+<td>Total Questions</td>
+<td id="rTotal"></td>
+</tr>
+
+<tr>
+<td>Correct Answers</td>
+<td id="rCorrect"></td>
+</tr>
+
+<tr>
+<td>Wrong Answers</td>
+<td id="rWrong"></td>
+</tr>
+
+<tr>
+<td>Obtained Marks</td>
+<td id="rMarks"></td>
+</tr>
+
+<tr>
+<td>Percentage</td>
+<td id="rPercent"></td>
+</tr>
+
+<tr>
+<td>Grade</td>
+<td id="rGrade"></td>
+</tr>
+
+</table>
+
+<button onclick="location.reload()">
+Restart Quiz
+</button>
+
+</div>
+
+<script>
+
+const questions = [
+
+{
+question:"Which of the following is an input device?",
+options:["Monitor","Printer","Keyboard","Speaker"],
+answer:2
+},
+
+{
+question:"Which shortcut key is used to copy selected text?",
+options:["Ctrl + V","Ctrl + C","Ctrl + X","Ctrl + Z"],
+answer:1
+},
+
+{
+question:"What is the full form of URL?",
+options:[
+"Uniform Resource Locator",
+"Universal Record Link",
+"User Resource List",
+"Uniform Reader Link"
+],
+answer:0
+},
+
+{
+question:"Google Drive is mainly used for:",
+options:[
+"Video editing",
+"Coding",
+"Playing games",
+"Cloud storage"
+],
+answer:3
+},
+
+{
+question:"A strong password should include:",
+options:[
+"Only your name",
+"Only numbers",
+"Letters, numbers, and symbols",
+"Your date of birth"
+],
+answer:2
+},
+
+{
+question:"1 GB is approximately equal to:",
+options:[
+"100 MB",
+"1024 MB",
+"500 MB",
+"2048 KB"
+],
+answer:1
+},
+
+{
+question:"Microsoft Word is used for:",
+options:[
+"Creating documents",
+"Editing videos",
+"Making websites",
+"Designing logos only"
+],
+answer:0
+},
+
+{
+question:"What is an email attachment?",
+options:[
+"Email password",
+"Email address",
+"Email subject",
+"A file sent with an email"
+],
+answer:3
+},
+
+{
+question:"Which of the following is a web browser?",
+options:[
+"Photoshop",
+"Google Chrome",
+"Microsoft Excel",
+"CorelDRAW"
+],
+answer:1
+},
+
+{
+question:"In spreadsheets, formulas usually begin with:",
+options:[
+"#",
+"@",
+"=",
+"&"
+],
+answer:2
+},
+
+{
+question:"SEO stands for:",
+options:[
+"Search Engine Optimization",
+"Social Email Operation",
+"Search Email Option",
+"Site Editing Online"
+],
+answer:0
+},
+
+{
+question:"PPC stands for:",
+options:[
+"Pay Per Code",
+"Pay Per Click",
+"Page Per Customer",
+"Post Per Campaign"
+],
+answer:1
+},
+
+{
+question:"Organic traffic means:",
+options:[
+"Paid visitors",
+"Bot visitors",
+"Unpaid visitors from search engines",
+"Visitors from offline ads"
+],
+answer:2
+}
+,
+
+//  Part 2
+
+{
+question:"CTR stands for:",
+options:[
+"Click Through Rate",
+"Customer Target Report",
+"Campaign Tracking Result",
+"Content Testing Rate"
+],
+answer:0
+},
+
+{
+question:"A conversion means:",
+options:[
+"Website loading",
+"Posting on Facebook",
+"Opening a browser",
+"A user completing a desired action"
+],
+answer:3
+},
+
+{
+question:"Facebook and Instagram advertising is managed mainly through:",
+options:[
+"Microsoft Word",
+"Google Sheets",
+"Meta Ads Manager",
+"Adobe Photoshop"
+],
+answer:2
+},
+
+{
+question:"The best email marketing practice is to send emails to:",
+options:[
+"People who gave permission",
+"Random people",
+"Purchased illegal lists",
+"Inactive users only"
+],
+answer:0
+},
+
+{
+question:"Keyword intent means:",
+options:[
+"Keyword spelling",
+"Purpose behind a search",
+"Keyword length only",
+"Keyword color"
+],
+answer:1
+},
+
+{
+question:"A landing page is:",
+options:[
+"Homepage only",
+"A social media profile",
+"A logo page",
+"A page designed for a specific campaign or action"
+],
+answer:3
+},
+
+{
+question:"CTA stands for:",
+options:[
+"Customer Traffic Analysis",
+"Content Type Area",
+"Call To Action",
+"Campaign Text Audit"
+],
+answer:2
+},
+
+{
+question:"Bounce rate shows:",
+options:[
+"Users who leave after viewing one page",
+"Users who buy products",
+"Number of followers",
+"Website color quality"
+],
+answer:0
+},
+
+{
+question:"Google Analytics is used to:",
+options:[
+"Create logos",
+"Track website traffic and user behavior",
+"Edit photos",
+"Design business cards"
+],
+answer:1
+},
+
+{
+question:"Content marketing focuses on:",
+options:[
+"Only paid ads",
+"Only printing flyers",
+"Only selling domains",
+"Creating valuable content for an audience"
+],
+answer:3
+},
+
+{
+question:"A hashtag is used to:",
+options:[
+"Categorize social media content",
+"Compress images",
+"Buy ads",
+"Register websites"
+],
+answer:0
+},
+
+{
+question:"A lead is:",
+options:[
+"A website error",
+"A graphic design tool",
+"A potential customer",
+"A type of browser"
+],
+answer:2
+},
+
+{
+question:"Remarketing means targeting:",
+options:[
+"New employees",
+"Users who already interacted with your business",
+"Offline customers only",
+"Competitor employees"
+],
+answer:1
+},
+
+// Part 3
+
+
+{
+question:"CPM means cost per:",
+options:[
+"Click",
+"Conversion",
+"Message",
+"Thousand impressions"
+],
+answer:3
+},
+
+{
+question:"A/B testing is used to:",
+options:[
+"Compare two versions of content or ads",
+"Delete ads",
+"Create passwords",
+"Change domain names"
+],
+answer:0
+},
+
+{
+question:"A meta description is:",
+options:[
+"A video title",
+"A website password",
+"A short summary shown in search results",
+"A database name"
+],
+answer:2
+},
+
+{
+question:"Demographics include information such as:",
+options:[
+"Website speed only",
+"Age, gender, location, and income",
+"Logo size only",
+"File type only"
+],
+answer:1
+},
+
+{
+question:"Branding is about:",
+options:[
+"Buying keywords",
+"Increasing file size",
+"Deleting old posts",
+"Creating a unique identity for a business"
+],
+answer:3
+},
+
+{
+question:"Influencer marketing uses:",
+options:[
+"Popular people to promote a brand",
+"Only newspapers",
+"Only coding",
+"Free hosting"
+],
+answer:0
+},
+
+{
+question:"Engagement on social media includes:",
+options:[
+"Website hosting",
+"Domain renewal",
+"Likes, comments, shares, and saves",
+"Image compression only"
+],
+answer:2
+},
+
+{
+question:"A marketing funnel usually includes:",
+options:[
+"Design, print, cut",
+"Awareness, consideration, decision",
+"Copy, paste, save",
+"Upload, download, delete"
+],
+answer:1
+},
+
+{
+question:"KPI stands for:",
+options:[
+"Keyword Posting Idea",
+"Key Photoshop Item",
+"Known Page Index",
+"Key Performance Indicator"
+],
+answer:3
+},
+
+{
+question:"Copywriting means writing text that:",
+options:[
+"Persuades people to take action",
+"Only describes software",
+"Only explains coding",
+"Copies another website"
+],
+answer:0
+},
+
+{
+question:"Black hat SEO means:",
+options:[
+"Ethical SEO practices",
+"Risky or unethical SEO practices",
+"Image editing",
+"Website hosting"
+],
+answer:1
+},
+
+{
+question:"A social media content calendar is used to:",
+options:[
+"Store passwords",
+"Make logos",
+"Plan and schedule posts",
+"Create databases"
+],
+answer:2
+},
+
+{
+question:"ROAS stands for:",
+options:[
+"Rate of Active Sales",
+"Result of Ad System",
+"Reach of Audience Size",
+"Return on Ad Spend"
+],
+answer:3
+},
+
+// part 4
+
+{
+question:"A customer persona is:",
+options:[
+"A profile of the ideal customer",
+"A website error",
+"A design file",
+"A browser extension"
+],
+answer:0
+},
+
+{
+question:"RGB color mode is mainly used for:",
+options:[
+"Printing",
+"Embroidery",
+"Screens and digital displays",
+"Cutting paper"
+],
+answer:2
+},
+
+{
+question:"CMYK color mode is mainly used for:",
+options:[
+"Websites",
+"Printing",
+"Mobile apps",
+"Videos only"
+],
+answer:1
+},
+
+{
+question:"Typography refers to:",
+options:[
+"Style and arrangement of text",
+"Image resolution only",
+"Website coding",
+"File compression"
+],
+answer:0
+},
+
+{
+question:"A vector graphic can be:",
+options:[
+"Used only in MS Word",
+"Saved only as JPG",
+"Edited only online",
+"Scaled without losing quality"
+],
+answer:3
+},
+
+{
+question:"A raster image is made of:",
+options:[
+"Lines only",
+"Pixels",
+"HTML tags",
+"Fonts"
+],
+answer:1
+},
+
+{
+question:"DPI/PPI is related to:",
+options:[
+"Audio quality",
+"Video length",
+"Image resolution",
+"Website hosting"
+],
+answer:2
+},
+
+{
+question:"Contrast means:",
+options:[
+"Difference between design elements",
+"Same colors only",
+"File password",
+"Social media likes"
+],
+answer:0
+},
+
+{
+question:"Alignment means:",
+options:[
+"Image brightness",
+"Font download",
+"Website domain",
+"Arrangement of elements with edges or grids"
+],
+answer:3
+},
+
+{
+question:"White space means:",
+options:[
+"Only white color",
+"Empty space around design elements",
+"A broken image",
+"A hidden layer"
+],
+answer:1
+},
+
+{
+question:"Adobe Photoshop is mainly used for:",
+options:[
+"Photo editing and image manipulation",
+"Creating databases",
+"Writing HTML",
+"Running ads"
+],
+answer:0
+},
+
+{
+question:"Adobe Illustrator is mainly used for:",
+options:[
+"Email marketing",
+"Video calling",
+"Vector design",
+"Website hosting"
+],
+answer:2
+},
+
+{
+question:"Canva is commonly used for:",
+options:[
+"Server management",
+"Easy template-based designing",
+"Database programming",
+"Virus scanning"
+],
+answer:1
+},
+
+// part 5
+
+
+{
+question:"A good logo should be:",
+options:[
+"Very complex",
+"Hard to read",
+"Full of unnecessary details",
+"Simple, memorable, and scalable"
+],
+answer:3
+},
+
+{
+question:"The rule of thirds is used in:",
+options:[
+"Composition",
+"Coding",
+"Email setup",
+"SEO only"
+],
+answer:0
+},
+
+{
+question:"Color harmony means:",
+options:[
+"Using random colors",
+"Using only black and white",
+"Colors that work well together",
+"Removing all colors"
+],
+answer:2
+},
+
+{
+question:"Layers are used to:",
+options:[
+"Increase internet speed",
+"Separate and organize design elements",
+"Create email accounts",
+"Buy domains"
+],
+answer:1
+},
+
+{
+question:"Masking is used to:",
+options:[
+"Delete software",
+"Increase RAM",
+"Write website code",
+"Hide or reveal parts of an image"
+],
+answer:3
+},
+
+{
+question:"Bleed in print design means:",
+options:[
+"Extra area beyond the trim edge",
+"Low image quality",
+"Wrong spelling",
+"Website loading error"
+],
+answer:0
+},
+
+{
+question:"Kerning means adjusting the space between:",
+options:[
+"Images",
+"Letters",
+"Paragraphs only",
+"Pages"
+],
+answer:1
+},
+
+{
+question:"Visual hierarchy helps to:",
+options:[
+"Make files heavier",
+"Hide important text",
+"Guide the viewer's attention",
+"Remove colors"
+],
+answer:2
+},
+
+{
+question:"Which file format supports transparency?",
+options:[
+"JPG",
+"BMP",
+"MP3",
+"PNG"
+],
+answer:3
+},
+
+{
+question:"JPEG is commonly used for:",
+options:[
+"Compressed photographs",
+"Editable vector logos",
+"Audio files",
+"Website databases"
+],
+answer:0
+},
+
+{
+question:"Brand guidelines include rules for:",
+options:[
+"Internet speed",
+"Logo, colors, fonts, and style",
+"Computer hardware only",
+"Password creation only"
+],
+answer:1
+},
+
+{
+question:"A mood board is used to:",
+options:[
+"Test website speed",
+"Store email contacts",
+"Collect visual inspiration",
+"Repair files"
+],
+answer:2
+},
+
+{
+question:"A grid layout helps designers to:",
+options:[
+"Edit audio",
+"Buy ads",
+"Create passwords",
+"Organize content neatly"
+],
+answer:3
+},
+
+{
+question:"Saturation means:",
+options:[
+"Intensity of color",
+"Size of file",
+"Number of layers",
+"Website ranking"
+],
+answer:0
+},
+
+{
+question:"A gradient is:",
+options:[
+"A broken font",
+"A gradual transition between colors",
+"A website link",
+"A type of password"
+],
+answer:1
+},
+
+{
+question:"An icon is usually:",
+options:[
+"A long paragraph",
+"A coding language",
+"A simplified visual symbol",
+"A video file"
+],
+answer:2
+},
+
+// part 6
+
+
+{
+question:"A mockup is used to:",
+options:[
+"Hack a website",
+"Delete designs",
+"Compress folders",
+"Present a design realistically"
+],
+answer:3
+},
+
+{
+question:"UX design focuses on:",
+options:[
+"User experience and usability",
+"Only file names",
+"Only printing cost",
+"Only keyboard shortcuts"
+],
+answer:0
+},
+
+{
+question:"HTML is used to create the:",
+options:[
+"Structure of a web page",
+"Color correction only",
+"Database backup only",
+"Social media ad"
+],
+answer:0
+},
+
+{
+question:"CSS is used for:",
+options:[
+"Website hosting",
+"Styling web pages",
+"Storing passwords",
+"Creating emails"
+],
+answer:1
+},
+
+{
+question:"JavaScript is mainly used to add:",
+options:[
+"Printing settings",
+"Image resolution",
+"Interactivity to web pages",
+"Domain registration"
+],
+answer:2
+},
+
+{
+question:"HTML tags are usually written inside:",
+options:[
+"Square brackets",
+"Curly brackets",
+"Quotation marks",
+"Angle brackets"
+],
+answer:3
+},
+
+{
+question:"Which HTML tag is used to create a hyperlink?",
+options:[
+"<a>",
+"<p>",
+"<h1>",
+"<br>"
+],
+answer:0
+},
+
+{
+question:"Which HTML tag is used to insert an image?",
+options:[
+"<link>",
+"<div>",
+"<img>",
+"<table>"
+],
+answer:2
+},
+
+{
+question:"Responsive design means a website:",
+options:[
+"Works only on desktop",
+"Adjusts to different screen sizes",
+"Has no images",
+"Uses only black color"
+],
+answer:1
+},
+
+{
+question:"Front-end development deals with:",
+options:[
+"The visible part of a website",
+"Server only",
+"Database only",
+"Email hosting only"
+],
+answer:0
+},
+
+{
+question:"Back-end development deals with:",
+options:[
+"Logo design",
+"Screen brightness",
+"Image filters",
+"Server, database, and application logic"
+],
+answer:3
+},
+
+{
+question:"A domain name is:",
+options:[
+"A design software",
+"A programming language",
+"A website address",
+"A database table"
+],
+answer:2
+},
+
+{
+question:"Web hosting is used to:",
+options:[
+"Edit photos",
+"Make a website available online",
+"Create logos",
+"Write social captions"
+],
+answer:1
+},
+
+{
+question:"HTTP is a protocol used for:",
+options:[
+"Web communication",
+"Photo editing",
+"Printing files",
+"Drawing icons"
+],
+answer:0
+},
+
+{
+question:"Which CSS property changes text color?",
+options:[
+"font-size",
+"color",
+"margin",
+"padding"
+],
+answer:1
+},
+
+{
+question:"In CSS, an ID selector starts with:",
+options:[
+".",
+"@",
+"#",
+"/"
+],
+answer:2
+},
+
+{
+question:"In CSS, a class selector starts with:",
+options:[
+"#",
+"@",
+"$",
+"."
+],
+answer:3
+},
+
+{
+question:"An HTML form is used to:",
+options:[
+"Collect user input",
+"Edit videos",
+"Increase storage",
+"Buy a domain"
+],
+answer:0
+},
+
+{
+question:"A database is used to:",
+options:[
+"Design posters",
+"Store organized data",
+"Change font color",
+"Create social posts"
+],
+answer:1
+},
+
+{
+question:"MySQL is an example of:",
+options:[
+"Graphic software",
+"Video editor",
+"Relational database system",
+"Browser"
+],
+answer:2
+},
+
+{
+question:"API stands for:",
+options:[
+"Advanced Photo Idea",
+"Automatic Page Index",
+"Audio Programming Input",
+"Application Programming Interface"
+],
+answer:3
+},
+
+{
+question:"Git is used for:",
+options:[
+"Version control",
+"Photo cropping",
+"Email marketing",
+"Logo printing"
+],
+answer:0
+},
+
+{
+question:"An SEO-friendly URL should be:",
+options:[
+"Very long and confusing",
+"Short, clear, and descriptive",
+"Full of random numbers only",
+"Without keywords"
+],
+answer:1
+},
+
+{
+question:"SSL certificate helps to:",
+options:[
+"Design graphics",
+"Create animations",
+"Secure a website using HTTPS",
+"Delete files"
+],
+answer:2
+},
+
+{
+question:"CMS stands for:",
+options:[
+"Computer Marketing System",
+"Coding Management Style",
+"Creative Media Server",
+"Content Management System"
+],
+answer:3
+},
+
+{
+question:"WordPress is a popular:",
+options:[
+"CMS",
+"Image format",
+"Programming language",
+"Search engine"
+],
+answer:0
+},
+
+{
+question:"Mobile-first design means designing first for:",
+options:[
+"Large desktop screens",
+"Small mobile screens",
+"Printers",
+"Projectors"
+],
+answer:1
+},
+
+{
+question:"A navigation bar usually contains:",
+options:[
+"Database passwords",
+"Image layers",
+"Website menu links",
+"Server errors"
+],
+answer:2
+},
+
+{
+question:"A footer is usually located at the:",
+options:[
+"Top of a page",
+"Middle of a paragraph",
+"Browser address bar",
+"Bottom of a web page"
+],
+answer:3
+},
+
+{
+question:"A bug in code means:",
+options:[
+"An error or problem",
+"A color palette",
+"A font style",
+"A web browser"
+],
+answer:0
+},
+
+{
+question:"Debugging means:",
+options:[
+"Creating a logo",
+"Finding and fixing errors in code",
+"Buying a domain",
+"Uploading photos only"
+],
+answer:1
+},
+
+{
+question:"Website loading speed is important for:",
+options:[
+"Keyboard layout only",
+"Printer quality",
+"User experience and SEO",
+"File naming only"
+],
+answer:2
+}
+
+];
+
+// ===============================
+// QUIZ LOGIC - PART 1
+// ===============================
+
+let currentQuestion = 0;
+let userAnswers = new Array(questions.length).fill(null);
+let score = 0;
+
+// Elements
+const questionText = document.getElementById("question");
+const questionNumber = document.getElementById("questionNumber");
+
+const op1 = document.getElementById("op1");
+const op2 = document.getElementById("op2");
+const op3 = document.getElementById("op3");
+const op4 = document.getElementById("op4");
+
+const radios = document.getElementsByName("answer");
+
+const nextBtn = document.getElementById("nextBtn");
+const prevBtn = document.getElementById("prevBtn");
+
+const progressBar = document.getElementById("progressBar");
+
+// ===============================
+// TIMER
+// ===============================
+
+let totalSeconds = 3 * 60 * 60;
+
+function startTimer() {
+
+    const timer = document.getElementById("timer");
+
+    setInterval(function () {
+
+        let h = Math.floor(totalSeconds / 3600);
+        let m = Math.floor((totalSeconds % 3600) / 60);
+        let s = totalSeconds % 60;
+
+        timer.innerHTML =
+            String(h).padStart(2, "0") + ":" +
+            String(m).padStart(2, "0") + ":" +
+            String(s).padStart(2, "0");
+
+        if (totalSeconds <= 0) {
+            showResult();
+            return;
+        }
+
+        totalSeconds--;
+
+    }, 1000);
+
+}
+
+// ===============================
+// LOAD QUESTION
+// ===============================
+
+function loadQuestion() {
+
+    const q = questions[currentQuestion];
+
+    questionNumber.innerHTML =
+        `Question ${currentQuestion + 1} of ${questions.length}`;
+
+    questionText.innerHTML = q.question;
+
+    op1.innerHTML = q.options[0];
+    op2.innerHTML = q.options[1];
+    op3.innerHTML = q.options[2];
+    op4.innerHTML = q.options[3];
+
+    radios.forEach(r => r.checked = false);
+
+    if (userAnswers[currentQuestion] !== null) {
+
+        radios[userAnswers[currentQuestion]].checked = true;
+
+    }
+
+    progressBar.style.width =
+        ((currentQuestion + 1) / questions.length) * 100 + "%";
+
+    prevBtn.disabled = currentQuestion === 0;
+
+    if (currentQuestion === questions.length - 1) {
+        nextBtn.innerHTML = "Submit Quiz";
+    } else {
+        nextBtn.innerHTML = "Next";
+    }
+
+}
+
+// ===============================
+// SAVE ANSWER
+// ===============================
+
+function saveAnswer() {
+
+    radios.forEach((radio, index) => {
+
+        if (radio.checked) {
+
+            userAnswers[currentQuestion] = index;
+
+        }
+
+    });
+
+}
+
+
+// 👇 Iske turant baad Part 2 paste karein
+
+nextBtn.addEventListener("click", function () {
+
+    saveAnswer();
+
+    if (currentQuestion < questions.length - 1) {
+
+        currentQuestion++;
+        loadQuestion();
+
+    } else {
+
+        showResult();
+
+    }
+
+});
+
+
+function showResult(){
+
+    score = 0;
+
+    questions.forEach((q,index)=>{
+
+        if(userAnswers[index] === q.answer){
+
+            score++;
+
+        }
+
+    });
+
+    alert(
+        "Your Score: " + score + "/" + questions.length
+    );
+
+}
+
+
+loadQuestion();
+startTimer();
+
+</script>
+    
+</body>
+</html>
